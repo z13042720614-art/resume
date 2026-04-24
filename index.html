@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="刘冰冰的食品与冷饮研发个人简历网站">
+  <title>刘冰冰 | 食品 / 冷饮研发简历</title>
+  <style>
+    :root {
+      --bg: #f7f4ee;
+      --paper: #fffdf8;
+      --ink: #202124;
+      --muted: #67625b;
+      --line: #ded6ca;
+      --teal: #277568;
+      --teal-dark: #174f47;
+      --wine: #9b3142;
+      --gold: #c6943d;
+      --shadow: 0 18px 45px rgba(35, 31, 25, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        linear-gradient(90deg, rgba(39, 117, 104, 0.08), transparent 34%),
+        linear-gradient(180deg, var(--bg), #ffffff 52%, #f2f7f6);
+      font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", Arial, sans-serif;
+      line-height: 1.65;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .site {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 1px solid rgba(222, 214, 202, 0.78);
+      background: rgba(247, 244, 238, 0.88);
+      backdrop-filter: blur(14px);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 64px;
+      gap: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      min-width: 0;
+      font-weight: 800;
+    }
+
+    .brand span {
+      color: var(--teal);
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--muted);
+      font-size: 14px;
+      white-space: nowrap;
+    }
+
+    .nav-links a {
+      border-radius: 6px;
+      padding: 8px 10px;
+      transition: background 180ms ease, color 180ms ease;
+    }
+
+    .nav-links a:hover {
+      background: rgba(39, 117, 104, 0.1);
+      color: var(--teal-dark);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 320px;
+      align-items: start;
+      gap: 64px;
+      padding: clamp(64px, 9vh, 96px) 0 56px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 16px;
+      color: var(--teal-dark);
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .eyebrow::before {
+      content: "";
+      display: inline-block;
+      width: 38px;
+      height: 2px;
+      background: var(--wine);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(42px, 8vw, 78px);
+      line-height: 1.02;
+      letter-spacing: 0;
+    }
+
+    .hero-title {
+      max-width: 720px;
+      margin: 18px 0 0;
+      color: #3d3a35;
+      font-size: clamp(20px, 2.4vw, 30px);
+      font-weight: 800;
+    }
+
+    .hero-copy {
+      max-width: 760px;
+      margin: 24px 0 0;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .quick-facts {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin: 30px 0 0;
+      max-width: 780px;
+    }
+
+    .fact {
+      min-height: 88px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 253, 248, 0.72);
+      padding: 14px;
+    }
+
+    .fact b {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .fact span {
+      display: block;
+      margin-top: 6px;
+      color: var(--ink);
+      font-size: 16px;
+      font-weight: 800;
+      overflow-wrap: anywhere;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      border: 1px solid var(--teal);
+      border-radius: 6px;
+      padding: 10px 16px;
+      background: var(--teal);
+      color: white;
+      font-weight: 800;
+      transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(39, 117, 104, 0.22);
+      background: var(--teal-dark);
+    }
+
+    .button.secondary {
+      background: transparent;
+      color: var(--teal-dark);
+    }
+
+    .button.secondary:hover {
+      background: rgba(39, 117, 104, 0.08);
+      box-shadow: none;
+    }
+
+    .portrait-wrap {
+      position: relative;
+      justify-self: end;
+      width: min(100%, 320px);
+      margin-top: 42px;
+    }
+
+    .portrait {
+      position: relative;
+      display: block;
+      width: 100%;
+      aspect-ratio: 10 / 13;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      object-fit: cover;
+      object-position: center center;
+      background: #fff;
+      box-shadow: var(--shadow);
+    }
+
+    main {
+      padding-bottom: 70px;
+    }
+
+    .section {
+      display: grid;
+      grid-template-columns: 240px minmax(0, 1fr);
+      gap: 44px;
+      border-top: 1px solid var(--line);
+      padding: 48px 0;
+    }
+
+    .section-title {
+      margin: 0;
+      color: var(--teal-dark);
+      font-size: 24px;
+      line-height: 1.2;
+    }
+
+    .section-kicker {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 24px;
+    }
+
+    .item {
+      border-left: 3px solid var(--teal);
+      padding-left: 20px;
+    }
+
+    .item-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 10px;
+    }
+
+    .item h3 {
+      margin: 0;
+      font-size: 20px;
+      line-height: 1.35;
+    }
+
+    .meta {
+      flex: 0 0 auto;
+      color: var(--wine);
+      font-size: 14px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .role {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-weight: 800;
+    }
+
+    ul {
+      margin: 10px 0 0;
+      padding-left: 20px;
+    }
+
+    li {
+      margin: 7px 0;
+    }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .tag {
+      border: 1px solid rgba(39, 117, 104, 0.28);
+      border-radius: 999px;
+      background: rgba(39, 117, 104, 0.08);
+      color: var(--teal-dark);
+      padding: 6px 12px;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .certificate-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .certificate {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 253, 248, 0.68);
+      padding: 14px 16px;
+    }
+
+    .certificate b {
+      color: var(--wine);
+    }
+
+    .summary {
+      max-width: 850px;
+      margin: 0;
+      color: #3c3934;
+      font-size: 17px;
+    }
+
+    .footer {
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      padding: 28px 0 40px;
+      font-size: 14px;
+    }
+
+    @media (max-width: 900px) {
+      .nav {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 12px 0;
+      }
+
+      .nav-links {
+        width: 100%;
+        overflow-x: auto;
+        padding-bottom: 4px;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 34px;
+        min-height: auto;
+      }
+
+      .portrait-wrap {
+        justify-self: start;
+        width: min(100%, 300px);
+        margin-top: 0;
+      }
+
+      .quick-facts {
+        grid-template-columns: 1fr;
+      }
+
+      .section {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .item-head {
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .meta {
+        white-space: normal;
+      }
+
+      .certificate-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .site {
+        width: min(100% - 22px, 1120px);
+      }
+
+      h1 {
+        font-size: 42px;
+      }
+
+      .hero {
+        padding-top: 34px;
+      }
+
+      .section {
+        padding: 34px 0;
+      }
+
+      .button {
+        width: 100%;
+      }
+    }
+
+    @media print {
+      .topbar,
+      .actions {
+        display: none;
+      }
+
+      body {
+        background: white;
+      }
+
+      .hero {
+        min-height: auto;
+        padding: 24px 0;
+      }
+
+      .portrait {
+        box-shadow: none;
+      }
+
+      .section {
+        break-inside: avoid;
+        padding: 24px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="site nav" aria-label="页面导航">
+      <a class="brand" href="#top">刘冰冰 <span>食品 / 冷饮研发</span></a>
+      <div class="nav-links">
+        <a href="#education">教育背景</a>
+        <a href="#experience">工作经历</a>
+        <a href="#honors">荣誉证书</a>
+        <a href="#profile">自我评价</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top" class="site">
+    <section class="hero" aria-labelledby="intro-title">
+      <div>
+        <p class="eyebrow">个人简历</p>
+        <h1 id="intro-title">刘冰冰</h1>
+        <p class="hero-title">食品质量与安全本科背景，求职方向为食品 / 冷饮研发</p>
+        <p class="hero-copy">
+          具备冷饮新品研发、原料筛选、配方调试、生产制程与食品安全管理经验。熟悉研发全流程、GMP 卫生规范、SOP 作业与实验数据归档，可快速支持食品和冷饮研发岗位。
+        </p>
+
+        <div class="quick-facts" aria-label="基本信息">
+          <div class="fact">
+            <b>期望薪资</b>
+            <span>7000-12000 元/月</span>
+          </div>
+          <div class="fact">
+            <b>期望城市</b>
+            <span>不限</span>
+          </div>
+          <div class="fact">
+            <b>联系方式</b>
+            <span>18336546912</span>
+          </div>
+        </div>
+
+        <div class="actions">
+          <a class="button" href="mailto:liu3275896039@163.com">发送邮件</a>
+          <a class="button secondary" href="resume.pdf" target="_blank" rel="noopener">查看 PDF 简历</a>
+        </div>
+      </div>
+
+      <div class="portrait-wrap" aria-label="证件照">
+        <img class="portrait" src="photo.jpg" alt="刘冰冰证件照">
+      </div>
+    </section>
+
+    <section id="education" class="section" aria-labelledby="education-title">
+      <div>
+        <h2 class="section-title" id="education-title">教育背景</h2>
+        <p class="section-kicker">本科科班基础与食品安全方向训练</p>
+      </div>
+      <div class="timeline">
+        <article class="item">
+          <div class="item-head">
+            <div>
+              <h3>河南牧业经济学院</h3>
+              <p class="role">食品质量与安全 | 本科</p>
+            </div>
+            <span class="meta">2021.07 - 2025.06</span>
+          </div>
+          <p>
+            主修食品微生物检验、食品化学、食品微生物学、食品卫生学、食品添加剂、食品安全监督管理、食品质量安全管理学等课程。
+          </p>
+          <p>
+            合著发表论文《魔芋葡甘聚糖 - 海藻酸钠复合微球包埋益生菌改善储存和稳定性研究》。
+          </p>
+          <div class="skills" aria-label="专业能力">
+            <span class="tag">食品微生物检验</span>
+            <span class="tag">食品化学</span>
+            <span class="tag">食品安全管理</span>
+            <span class="tag">质量控制</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="experience" class="section" aria-labelledby="experience-title">
+      <div>
+        <h2 class="section-title" id="experience-title">工作经历</h2>
+        <p class="section-kicker">冷饮研发、产线执行与实验管理</p>
+      </div>
+      <div class="timeline">
+        <article class="item">
+          <div class="item-head">
+            <div>
+              <h3>北京德兰和创生物科技有限公司</h3>
+              <p class="role">食品研发助理（冷饮研发）</p>
+            </div>
+            <span class="meta">2025.06 - 至今</span>
+          </div>
+          <ul>
+            <li>参与豌豆冰淇淋新品开发，协助原料筛选、基料配比试验、香精风味适配、口感质构优化、稳定性测试与感官评价。</li>
+            <li>熟练操作冰淇淋生产设备，完成原料预处理、搅拌、低温老化、凝冻成型等工序，精准管控参数，保障批次稳定。</li>
+            <li>严格执行 GMP 卫生规范，完成设备管路和组件的日常清洁消杀，保障生产合规与食品安全。</li>
+            <li>独立完成实验记录、数据整理、理化检验与留样归档，为配方优化和工艺改良提供数据支持。</li>
+          </ul>
+        </article>
+
+        <article class="item">
+          <div class="item-head">
+            <div>
+              <h3>南京康师傅顶益食品有限公司</h3>
+              <p class="role">生产储备技术员</p>
+            </div>
+            <span class="meta">2024.12 - 2025.04</span>
+          </div>
+          <ul>
+            <li>严格遵循 SOP 规范，完成调味料产线投料、搅拌、输送、灌装等全工序操作，保障量产品质稳定。</li>
+            <li>负责设备监控、参数调试、故障排查与日常维护，提升产线运行效率与稳定性。</li>
+            <li>落实 5S 管理与食品安全要求，开展制程巡检，排查生产安全与质量隐患。</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="honors" class="section" aria-labelledby="honors-title">
+      <div>
+        <h2 class="section-title" id="honors-title">荣誉证书</h2>
+        <p class="section-kicker">竞赛、校园荣誉与职业证书</p>
+      </div>
+      <div class="certificate-grid">
+        <div class="certificate"><b>2023.08</b> “互联网+”大学生创新创业大赛 省级一等奖</div>
+        <div class="certificate"><b>2023.10</b> “互联网+”大学生创新创业大赛 校级一等奖</div>
+        <div class="certificate"><b>2023.12</b> 优秀学生干部、社会实践优秀个人</div>
+        <div class="certificate"><b>2023.08</b> 优秀志愿者</div>
+        <div class="certificate"><b>2024.06</b> 三好学生</div>
+        <div class="certificate"><b>证书</b> 食品质检员证书、大学英语四级证书</div>
+      </div>
+    </section>
+
+    <section id="profile" class="section" aria-labelledby="profile-title">
+      <div>
+        <h2 class="section-title" id="profile-title">自我评价</h2>
+        <p class="section-kicker">研发落地能力与协作意识</p>
+      </div>
+      <p class="summary">
+        食品质量与安全本科科班出身，具备冷饮研发与食品生产双重经验；熟悉研发全流程、GMP 规范、SOP 作业与仪器操作；专业基础扎实，动手能力强，严谨负责，学习能力突出，具备优秀的研发落地、生产监控与团队协作能力，可快速胜任食品 / 冷饮研发相关岗位。
+      </p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="site">
+      电话：18336546912　邮箱：<a href="mailto:liu3275896039@163.com">liu3275896039@163.com</a>
+    </div>
+  </footer>
+</body>
+</html>
